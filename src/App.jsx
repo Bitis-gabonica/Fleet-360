@@ -11,6 +11,7 @@ import Drivers from './pages/Drivers';
 import Maintenance from './pages/Maintenance';
 import Reports from './pages/Reports';
 import Tracking from './pages/Tracking';
+import History from './pages/History';
 import Sidebar from './components/Sidebar';
 
 // Composant de route protégée
@@ -90,6 +91,11 @@ function AppContent() {
         <Route path="/tracking" element={
           <PrivateRoute>
             <Tracking />
+          </PrivateRoute>
+        } />
+        <Route path="/history" element={
+          <PrivateRoute>
+            <History />
           </PrivateRoute>
         } />
         <Route path="/settings" element={
