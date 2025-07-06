@@ -16,7 +16,8 @@ import {
   Bell,
   CreditCard,
   MapPin,
-  History
+  History,
+  AlertTriangle
 } from 'lucide-react';
 import ConfirmationModal from './ConfirmationModal';
 import ThemeToggle from './ThemeToggle';
@@ -33,6 +34,7 @@ const Sidebar = () => {
     { name: 'Chauffeurs', href: '/drivers', icon: UserCheck },
     { name: 'Suivi Temps Réel', href: '/tracking', icon: MapPin },
     { name: 'Historique Trajets', href: '/history', icon: History },
+    { name: 'Alertes', href: '/alerts', icon: AlertTriangle },
     { name: 'Abonnements', href: '/subscriptions', icon: CreditCard },
     { name: 'Maintenance', href: '/maintenance', icon: Wrench },
     { name: 'Rapports', href: '/reports', icon: BarChart3 },

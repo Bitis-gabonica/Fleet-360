@@ -12,6 +12,7 @@ import Maintenance from './pages/Maintenance';
 import Reports from './pages/Reports';
 import Tracking from './pages/Tracking';
 import History from './pages/History';
+import Alerts from './pages/Alerts';
 import Sidebar from './components/Sidebar';
 
 // Composant de route protégée
@@ -96,6 +97,11 @@ function AppContent() {
         <Route path="/history" element={
           <PrivateRoute>
             <History />
+          </PrivateRoute>
+        } />
+        <Route path="/alerts" element={
+          <PrivateRoute>
+            <Alerts />
           </PrivateRoute>
         } />
         <Route path="/settings" element={

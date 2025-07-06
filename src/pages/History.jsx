@@ -349,12 +349,12 @@ const History = () => {
       }`}
       onClick={() => displayTripRoute(trip)}
     >
-      <div className="flex items-center justify-between mb-3">
-        <div className="flex items-center space-x-2">
-          <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
-          <span className="font-medium text-gray-900 dark:text-white">{trip.vehicleId}</span>
+      <div className="flex items-center justify-between mb-4">
+        <div className="flex items-center space-x-3">
+          <div className="w-4 h-4 bg-gradient-to-r from-blue-500 to-blue-600 rounded-full shadow-lg ring-2 ring-blue-200 dark:ring-blue-800"></div>
+          <span className="font-semibold text-gray-900 dark:text-white">{trip.vehicleId}</span>
         </div>
-        <span className="text-sm text-gray-500 dark:text-gray-400">{trip.date}</span>
+        <span className="text-sm text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded-lg">{trip.date}</span>
       </div>
 
       <div className="grid grid-cols-2 gap-4 mb-3">
@@ -370,22 +370,22 @@ const History = () => {
         </div>
       </div>
 
-      <div className="grid grid-cols-4 gap-2 text-center">
-        <div className="bg-gray-50 dark:bg-gray-700 rounded-lg p-2">
-          <div className="text-xs text-gray-500 dark:text-gray-400">Distance</div>
-          <div className="text-sm font-semibold text-gray-900 dark:text-white">{trip.distance} km</div>
+      <div className="grid grid-cols-4 gap-3 text-center">
+        <div className="bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/20 rounded-xl p-3 border border-blue-200 dark:border-blue-800">
+          <div className="text-xs text-blue-600 dark:text-blue-400 font-medium">Distance</div>
+          <div className="text-sm font-bold text-blue-900 dark:text-blue-300">{trip.distance} km</div>
         </div>
-        <div className="bg-gray-50 dark:bg-gray-700 rounded-lg p-2">
-          <div className="text-xs text-gray-500 dark:text-gray-400">Durée</div>
-          <div className="text-sm font-semibold text-gray-900 dark:text-white">{trip.duration}</div>
+        <div className="bg-gradient-to-br from-green-50 to-green-100 dark:from-green-900/20 dark:to-green-800/20 rounded-xl p-3 border border-green-200 dark:border-green-800">
+          <div className="text-xs text-green-600 dark:text-green-400 font-medium">Durée</div>
+          <div className="text-sm font-bold text-green-900 dark:text-green-300">{trip.duration}</div>
         </div>
-        <div className="bg-gray-50 dark:bg-gray-700 rounded-lg p-2">
-          <div className="text-xs text-gray-500 dark:text-gray-400">Vitesse Max</div>
-          <div className="text-sm font-semibold text-gray-900 dark:text-white">{trip.maxSpeed} km/h</div>
+        <div className="bg-gradient-to-br from-orange-50 to-orange-100 dark:from-orange-900/20 dark:to-orange-800/20 rounded-xl p-3 border border-orange-200 dark:border-orange-800">
+          <div className="text-xs text-orange-600 dark:text-orange-400 font-medium">Vitesse Max</div>
+          <div className="text-sm font-bold text-orange-900 dark:text-orange-300">{trip.maxSpeed} km/h</div>
         </div>
-        <div className="bg-gray-50 dark:bg-gray-700 rounded-lg p-2">
-          <div className="text-xs text-gray-500 dark:text-gray-400">Arrêts</div>
-          <div className="text-sm font-semibold text-gray-900 dark:text-white">{trip.stops}</div>
+        <div className="bg-gradient-to-br from-purple-50 to-purple-100 dark:from-purple-900/20 dark:to-purple-800/20 rounded-xl p-3 border border-purple-200 dark:border-purple-800">
+          <div className="text-xs text-purple-600 dark:text-purple-400 font-medium">Arrêts</div>
+          <div className="text-sm font-bold text-purple-900 dark:text-purple-300">{trip.stops}</div>
         </div>
       </div>
     </div>
@@ -567,82 +567,98 @@ const History = () => {
 
                   {showDetails && (
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                      <div className="bg-gray-50 dark:bg-gray-700 rounded-lg p-3">
-                        <div className="flex items-center space-x-2 mb-2">
-                          <Route className="h-4 w-4 text-blue-600 dark:text-blue-400" />
-                          <span className="text-sm font-medium text-gray-900 dark:text-white">Distance</span>
+                      <div className="bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/20 rounded-xl p-4 border border-blue-200 dark:border-blue-800">
+                        <div className="flex items-center space-x-2 mb-3">
+                          <div className="p-2 bg-blue-500 rounded-lg">
+                            <Route className="h-4 w-4 text-white" />
+                          </div>
+                          <span className="text-sm font-medium text-blue-900 dark:text-blue-300">Distance</span>
                         </div>
-                        <div className="text-lg font-semibold text-gray-900 dark:text-white">
+                        <div className="text-xl font-bold text-blue-900 dark:text-blue-100">
                           {selectedTrip.distance} km
                         </div>
                       </div>
 
-                      <div className="bg-gray-50 dark:bg-gray-700 rounded-lg p-3">
-                        <div className="flex items-center space-x-2 mb-2">
-                          <Timer className="h-4 w-4 text-green-600 dark:text-green-400" />
-                          <span className="text-sm font-medium text-gray-900 dark:text-white">Durée</span>
+                      <div className="bg-gradient-to-br from-green-50 to-green-100 dark:from-green-900/20 dark:to-green-800/20 rounded-xl p-4 border border-green-200 dark:border-green-800">
+                        <div className="flex items-center space-x-2 mb-3">
+                          <div className="p-2 bg-green-500 rounded-lg">
+                            <Timer className="h-4 w-4 text-white" />
+                          </div>
+                          <span className="text-sm font-medium text-green-900 dark:text-green-300">Durée</span>
                         </div>
-                        <div className="text-lg font-semibold text-gray-900 dark:text-white">
+                        <div className="text-xl font-bold text-green-900 dark:text-green-100">
                           {selectedTrip.duration}
                         </div>
                       </div>
 
-                      <div className="bg-gray-50 dark:bg-gray-700 rounded-lg p-3">
-                        <div className="flex items-center space-x-2 mb-2">
-                          <Zap className="h-4 w-4 text-red-600 dark:text-red-400" />
-                          <span className="text-sm font-medium text-gray-900 dark:text-white">Vitesse Max</span>
+                      <div className="bg-gradient-to-br from-red-50 to-red-100 dark:from-red-900/20 dark:to-red-800/20 rounded-xl p-4 border border-red-200 dark:border-red-800">
+                        <div className="flex items-center space-x-2 mb-3">
+                          <div className="p-2 bg-red-500 rounded-lg">
+                            <Zap className="h-4 w-4 text-white" />
+                          </div>
+                          <span className="text-sm font-medium text-red-900 dark:text-red-300">Vitesse Max</span>
                         </div>
-                        <div className="text-lg font-semibold text-gray-900 dark:text-white">
+                        <div className="text-xl font-bold text-red-900 dark:text-red-100">
                           {selectedTrip.maxSpeed} km/h
                         </div>
                       </div>
 
-                      <div className="bg-gray-50 dark:bg-gray-700 rounded-lg p-3">
-                        <div className="flex items-center space-x-2 mb-2">
-                          <Activity className="h-4 w-4 text-purple-600 dark:text-purple-400" />
-                          <span className="text-sm font-medium text-gray-900 dark:text-white">Vitesse Moy</span>
+                      <div className="bg-gradient-to-br from-purple-50 to-purple-100 dark:from-purple-900/20 dark:to-purple-800/20 rounded-xl p-4 border border-purple-200 dark:border-purple-800">
+                        <div className="flex items-center space-x-2 mb-3">
+                          <div className="p-2 bg-purple-500 rounded-lg">
+                            <Activity className="h-4 w-4 text-white" />
+                          </div>
+                          <span className="text-sm font-medium text-purple-900 dark:text-purple-300">Vitesse Moy</span>
                         </div>
-                        <div className="text-lg font-semibold text-gray-900 dark:text-white">
+                        <div className="text-xl font-bold text-purple-900 dark:text-purple-100">
                           {selectedTrip.avgSpeed} km/h
                         </div>
                       </div>
 
-                      <div className="bg-gray-50 dark:bg-gray-700 rounded-lg p-3">
-                        <div className="flex items-center space-x-2 mb-2">
-                          <Fuel className="h-4 w-4 text-orange-600 dark:text-orange-400" />
-                          <span className="text-sm font-medium text-gray-900 dark:text-white">Consommation</span>
+                      <div className="bg-gradient-to-br from-orange-50 to-orange-100 dark:from-orange-900/20 dark:to-orange-800/20 rounded-xl p-4 border border-orange-200 dark:border-orange-800">
+                        <div className="flex items-center space-x-2 mb-3">
+                          <div className="p-2 bg-orange-500 rounded-lg">
+                            <Fuel className="h-4 w-4 text-white" />
+                          </div>
+                          <span className="text-sm font-medium text-orange-900 dark:text-orange-300">Consommation</span>
                         </div>
-                        <div className="text-lg font-semibold text-gray-900 dark:text-white">
+                        <div className="text-xl font-bold text-orange-900 dark:text-orange-100">
                           {selectedTrip.fuelConsumption} L
                         </div>
                       </div>
 
-                      <div className="bg-gray-50 dark:bg-gray-700 rounded-lg p-3">
-                        <div className="flex items-center space-x-2 mb-2">
-                          <MapPin className="h-4 w-4 text-yellow-600 dark:text-yellow-400" />
-                          <span className="text-sm font-medium text-gray-900 dark:text-white">Arrêts</span>
+                      <div className="bg-gradient-to-br from-yellow-50 to-yellow-100 dark:from-yellow-900/20 dark:to-yellow-800/20 rounded-xl p-4 border border-yellow-200 dark:border-yellow-800">
+                        <div className="flex items-center space-x-2 mb-3">
+                          <div className="p-2 bg-yellow-500 rounded-lg">
+                            <MapPin className="h-4 w-4 text-white" />
+                          </div>
+                          <span className="text-sm font-medium text-yellow-900 dark:text-yellow-200">Arrêts</span>
                         </div>
-                        <div className="text-lg font-semibold text-gray-900 dark:text-white">
+                        <div className="text-xl font-bold text-yellow-900 dark:text-yellow-100">
                           {selectedTrip.stops}
                         </div>
                       </div>
 
-                      <div className="bg-gray-50 dark:bg-gray-700 rounded-lg p-3">
-                        <div className="flex items-center space-x-2 mb-2">
-                          <Clock className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
-                          <span className="text-sm font-medium text-gray-900 dark:text-white">Heure Départ</span>
+                      <div className="bg-gradient-to-br from-indigo-50 to-indigo-100 dark:from-indigo-900/20 dark:to-indigo-800/20 rounded-xl p-4 border border-indigo-200 dark:border-indigo-800">
+                        <div className="flex items-center space-x-2 mb-3">
+                          <div className="p-2 bg-indigo-500 rounded-lg">
+                            <Clock className="h-4 w-4 text-white" />
+                          </div>
+                          <span className="text-sm font-medium text-indigo-900 dark:text-indigo-300">Heure Départ</span>
                         </div>
-                        <div className="text-lg font-semibold text-gray-900 dark:text-white">
+                        <div className="text-xl font-bold text-indigo-900 dark:text-indigo-100">
                           {selectedTrip.startTime}
                         </div>
                       </div>
 
-                      <div className="bg-gray-50 dark:bg-gray-700 rounded-lg p-3">
-                        <div className="flex items-center space-x-2 mb-2">
-                          <CheckCircle className="h-4 w-4 text-green-600 dark:text-green-400" />
-                          <span className="text-sm font-medium text-gray-900 dark:text-white">Heure Arrivée</span>
+                      <div className="bg-gradient-to-br from-emerald-50 to-emerald-100 dark:from-emerald-900/20 dark:to-emerald-800/20 rounded-xl p-4 border border-emerald-200 dark:border-emerald-800">
+                        <div className="flex items-center space-x-2 mb-3">
+                          <div className="p-2 bg-emerald-500 rounded-lg">
+                            <CheckCircle className="h-4 w-4 text-white" />
+                          </div>
+                          <span className="text-sm font-medium text-emerald-900 dark:text-emerald-300">Heure Arrivée</span>
                         </div>
-                        <div className="text-lg font-semibold text-gray-900 dark:text-white">
+                        <div className="text-xl font-bold text-emerald-900 dark:text-emerald-100">
                           {selectedTrip.endTime}
                         </div>
                       </div>
