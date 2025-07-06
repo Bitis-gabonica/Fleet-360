@@ -1,0 +1,52 @@
+/* Mapbox CSS */
+@import 'mapbox-gl/dist/mapbox-gl.css';
+
+/* Custom popup styles */
+.mapboxgl-popup-content {
+  font-family: inherit;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  border: none;
+  padding: 0;
+}
+
+.mapboxgl-popup-close-button {
+  font-size: 16px;
+  padding: 8px;
+  color: #6b7280;
+}
+
+.mapboxgl-popup-close-button:hover {
+  color: #374151;
+}
+
+/* Custom marker styles */
+.mapboxgl-marker {
+  cursor: pointer;
+}
+
+/* Map container */
+.mapbox-container {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Control styles */
+.mapboxgl-ctrl-group {
+  border-radius: 6px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.mapboxgl-ctrl-group button {
+  border-radius: 0;
+}
+
+.mapboxgl-ctrl-group button:first-child {
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+}
+
+.mapboxgl-ctrl-group button:last-child {
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+} 
