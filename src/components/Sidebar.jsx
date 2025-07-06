@@ -17,7 +17,8 @@ import {
   CreditCard,
   MapPin,
   History,
-  AlertTriangle
+  AlertTriangle,
+  Radio
 } from 'lucide-react';
 import ConfirmationModal from './ConfirmationModal';
 import ThemeToggle from './ThemeToggle';
@@ -35,6 +36,7 @@ const Sidebar = () => {
     { name: 'Suivi Temps Réel', href: '/tracking', icon: MapPin },
     { name: 'Historique Trajets', href: '/history', icon: History },
     { name: 'Alertes', href: '/alerts', icon: AlertTriangle },
+    { name: 'Commandes à Distance', href: '/remote-control', icon: Radio },
     { name: 'Abonnements', href: '/subscriptions', icon: CreditCard },
     { name: 'Maintenance', href: '/maintenance', icon: Wrench },
     { name: 'Rapports', href: '/reports', icon: BarChart3 },

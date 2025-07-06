@@ -13,6 +13,7 @@ import Reports from './pages/Reports';
 import Tracking from './pages/Tracking';
 import History from './pages/History';
 import Alerts from './pages/Alerts';
+import RemoteControl from './pages/RemoteControl';
 import Sidebar from './components/Sidebar';
 
 // Composant de route protégée
@@ -102,6 +103,11 @@ function AppContent() {
         <Route path="/alerts" element={
           <PrivateRoute>
             <Alerts />
+          </PrivateRoute>
+        } />
+        <Route path="/remote-control" element={
+          <PrivateRoute>
+            <RemoteControl />
           </PrivateRoute>
         } />
         <Route path="/settings" element={
