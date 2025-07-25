@@ -2,6 +2,111 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Mapbox styles */
+.mapboxgl-popup-content {
+  @apply bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-lg shadow-lg border border-gray-200 dark:border-gray-600;
+}
+
+.mapboxgl-popup-tip {
+  @apply border-t-white dark:border-t-gray-800;
+}
+
+.vehicle-marker {
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.vehicle-marker:hover {
+  transform: scale(1.1);
+}
+
+/* Marqueur personnalisé avec image du véhicule */
+.vehicle-marker-custom {
+  cursor: pointer;
+  z-index: 1000;
+}
+
+.vehicle-marker-custom:hover {
+  transform: scale(1.1) !important;
+  z-index: 1001;
+}
+
+/* Animation de pulsation pour le badge de statut */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.1);
+  }
+}
+
+/* Amélioration du popup */
+.mapboxgl-popup-content {
+  max-width: 350px !important;
+  padding: 0 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2) !important;
+}
+
+.mapboxgl-popup-close-button {
+  @apply text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200;
+  font-size: 18px !important;
+  padding: 4px 8px !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+/* Animation d'entrée pour le marqueur */
+@keyframes markerAppear {
+  0% {
+    transform: scale(0) translateY(-50px);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.1) translateY(0);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+.vehicle-marker-custom {
+  animation: markerAppear 0.6s ease-out;
+}
+
+/* Animations personnalisées pour les modales de succès */
+.animation-delay-100 {
+  animation-delay: 100ms;
+}
+
+.animation-delay-200 {
+  animation-delay: 200ms;
+}
+
+.animation-delay-300 {
+  animation-delay: 300ms;
+}
+
+/* Animation de scale pour les modales */
+@keyframes modalScale {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.modal-enter {
+  animation: modalScale 0.3s ease-out;
+}
+
 /* Styles personnalisés */
 body {
   margin: 0;
