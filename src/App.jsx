@@ -4,6 +4,7 @@ import { ClerkAuthProvider, useClerkAuth } from './contexts/ClerkAuthContext';
 import { ClerkProtectedRoute, OrganizationProtectedRoute } from './components/ClerkProtectedRoute';
 import ClerkLogin from './pages/ClerkLogin';
 import ClerkSignUp, { ClientTypeSelection } from './pages/ClerkSignUp';
+import ClerkCallback from './components/ClerkCallback';
 import Profile from './pages/Profile';
 import Dashboard from './pages/Dashboard';
 import Vehicles from './pages/Vehicles';
@@ -44,6 +45,9 @@ function AppContent() {
         <Route path="/login" element={<ClerkLogin />} />
         <Route path="/sign-up" element={<ClerkSignUp />} />
         <Route path="/client-type-selection" element={<ClientTypeSelection />} />
+        <Route path="/login/sso-callback" element={<ClerkCallback />} />
+        <Route path="/sign-up/sso-callback" element={<ClerkCallback />} />
+        <Route path="/sso-callback" element={<ClerkCallback />} />
         <Route path="/profile" element={
           <ClerkProtectedRoute>
             <Profile />

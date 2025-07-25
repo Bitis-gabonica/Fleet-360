@@ -29,7 +29,7 @@ const ClerkLogin = () => {
                 footerActionLink: 'text-indigo-600 hover:text-indigo-500',
               },
             }}
-            redirectUrl={clerkConfig.signIn.afterSignInUrl}
+            redirectUrl="/dashboard"
             routing="path"
             path="/login"
           />

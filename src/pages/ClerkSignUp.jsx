@@ -52,7 +52,7 @@ const ClerkSignUp = () => {
                 footerActionLink: 'text-indigo-600 hover:text-indigo-500',
               },
             }}
-            redirectUrl={clerkConfig.signUp.afterSignUpUrl}
+            redirectUrl="/client-type-selection"
             routing="path"
             path="/sign-up"
             afterSignUpUrl="/client-type-selection"

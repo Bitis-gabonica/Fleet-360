@@ -16,8 +16,8 @@ export const clerkConfig = {
     redirectUrl: '/dashboard',
   },
   signUp: {
-    afterSignUpUrl: '/dashboard',
-    redirectUrl: '/dashboard',
+    afterSignUpUrl: '/client-type-selection',
+    redirectUrl: '/client-type-selection',
   },
   // Configuration pour les rôles et permissions
   userProfile: {
