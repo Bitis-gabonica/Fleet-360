@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { useClerkAuth } from '../contexts/ClerkAuthContext';
 import { useTheme } from '../contexts/ThemeContext';
+import { useFleetConfiguration } from '../hooks/useFleetConfiguration';
+import OnboardingWizard from '../components/OnboardingWizard';
+import EmptyState from '../components/EmptyState';
 import { 
   Search, 
   Bell, 
@@ -41,12 +44,16 @@ const Dashboard = () => {
   const [simulationRunning, setSimulationRunning] = useState(false);
   const [refreshInterval, setRefreshInterval] = useState(2000);
   const [markers, setMarkers] = useState([]);
+  const [showOnboarding, setShowOnboarding] = useState(false);
   const [intervalOptions] = useState([
     { value: 1000, label: '1 sec' },
     { value: 2000, label: '2 sec' },
     { value: 5000, label: '5 sec' },
     { value: 10000, label: '10 sec' }
   ]);
+
+  // Configuration de la flotte
+  const fleetConfig = useFleetConfiguration();
 
   // Create custom vehicle marker for Dashboard
   const createDashboardVehicleMarker = (vehicle) => {
@@ -79,27 +86,68 @@ const Dashboard = () => {
 
   // Initialize simulation once
   useEffect(() => {
-    realTimeSimulation.initializeVehicles(mockVehicles);
-    setVehicles(realTimeSimulation.getVehicles());
-    
-    const handleVehicleUpdate = (updatedVehicles) => {
-      setVehicles(updatedVehicles);
-    };
-    
-    realTimeSimulation.addListener(handleVehicleUpdate);
-    
-    // Auto-start simulation for Dashboard
-    if (!realTimeSimulation.isRunning) {
-      realTimeSimulation.start(refreshInterval);
-      setSimulationRunning(true);
-    } else {
-      setSimulationRunning(true);
+    if (fleetConfig.isConfigured && fleetConfig.vehicles.length > 0) {
+      // Utiliser les véhicules de la configuration si disponibles
+      const configuredVehicles = fleetConfig.vehicles.map(vehicle => ({
+        ...vehicle,
+        latitude: 48.8566 + (Math.random() - 0.5) * 0.1,
+        longitude: 2.3522 + (Math.random() - 0.5) * 0.1,
+        speed: Math.floor(Math.random() * 80),
+        fuel: Math.floor(Math.random() * 100),
+        pressure: Math.floor(Math.random() * 3) + 1.8
+      }));
+      
+      realTimeSimulation.initializeVehicles(configuredVehicles);
+      setVehicles(realTimeSimulation.getVehicles());
+      
+      const handleVehicleUpdate = (updatedVehicles) => {
+        setVehicles(updatedVehicles);
+      };
+      
+      realTimeSimulation.addListener(handleVehicleUpdate);
+      
+      // Auto-start simulation for Dashboard
+      if (!realTimeSimulation.isRunning) {
+        realTimeSimulation.start(refreshInterval);
+        setSimulationRunning(true);
+      } else {
+        setSimulationRunning(true);
+      }
+      
+      return () => {
+        realTimeSimulation.removeListener(handleVehicleUpdate);
+      };
     }
-    
-    return () => {
-      realTimeSimulation.removeListener(handleVehicleUpdate);
-    };
-  }, []); // Vide pour n'exécuter qu'une seule fois
+  }, [refreshInterval, fleetConfig.isConfigured, fleetConfig.vehicles]);
+
+  // Gestion de l'onboarding
+  const handleOnboardingComplete = (onboardingData) => {
+    // Mettre à jour la configuration avec les données de l'onboarding
+    fleetConfig.updateConfiguration(onboardingData);
+    setShowOnboarding(false);
+  };
+
+  // Afficher l'état vide si pas de configuration
+  if (fleetConfig.loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-indigo-600"></div>
+      </div>
+    );
+  }
+
+  if (!fleetConfig.isConfigured) {
+    return (
+      <>
+        <EmptyState onStartOnboarding={() => setShowOnboarding(true)} />
+        <OnboardingWizard
+          isOpen={showOnboarding}
+          onClose={() => setShowOnboarding(false)}
+          onComplete={handleOnboardingComplete}
+        />
+      </>
+    );
+  }
 
   // Initialize Mapbox
   useEffect(() => {
@@ -245,36 +293,64 @@ const Dashboard = () => {
             <p className="text-gray-600 dark:text-gray-400 mt-1 text-sm sm:text-base">Gestion de Flotte</p>
           </div>
           
-          {/* Simulation Controls */}
-          <div className="flex items-center space-x-1 bg-gray-50 dark:bg-gray-800 rounded-lg p-1">
-            <button
-              onClick={toggleSimulation}
-              className={`p-2 rounded transition-colors ${
-                simulationRunning ? 'bg-red-100 text-red-600' : 'bg-green-100 text-green-600'
-              }`}
-              title={simulationRunning ? 'Arrêter la simulation temps réel' : 'Démarrer la simulation temps réel'}
-            >
-              {simulationRunning ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-            </button>
-            <button
-              onClick={resetSimulation}
-              className="p-2 rounded bg-orange-100 text-orange-600 hover:bg-orange-200"
-              title="Réinitialiser la simulation"
-            >
-              <RotateCcw className="h-4 w-4" />
-            </button>
-            <select
-              value={refreshInterval}
-              onChange={(e) => changeInterval(Number(e.target.value))}
-              className="text-sm bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded px-2 py-1 text-gray-900 dark:text-white"
-              title="Intervalle de mise à jour"
-            >
-              {intervalOptions.map(option => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
-              ))}
-            </select>
+          {/* Controls */}
+          <div className="flex items-center space-x-2">
+            {/* Demo State Controls */}
+            <div className="flex items-center space-x-1 bg-gray-50 dark:bg-gray-800 rounded-lg p-1">
+              <button
+                onClick={() => fleetConfig.setDemoState('empty')}
+                className="p-2 rounded bg-gray-100 text-gray-600 hover:bg-gray-200 text-xs"
+                title="État vide"
+              >
+                Vide
+              </button>
+              <button
+                onClick={() => fleetConfig.setDemoState('partial')}
+                className="p-2 rounded bg-yellow-100 text-yellow-600 hover:bg-yellow-200 text-xs"
+                title="État partiel"
+              >
+                Partiel
+              </button>
+              <button
+                onClick={() => fleetConfig.setDemoState('configured')}
+                className="p-2 rounded bg-green-100 text-green-600 hover:bg-green-200 text-xs"
+                title="État configuré"
+              >
+                Configuré
+              </button>
+            </div>
+
+            {/* Simulation Controls */}
+            <div className="flex items-center space-x-1 bg-gray-50 dark:bg-gray-800 rounded-lg p-1">
+              <button
+                onClick={toggleSimulation}
+                className={`p-2 rounded transition-colors ${
+                  simulationRunning ? 'bg-red-100 text-red-600' : 'bg-green-100 text-green-600'
+                }`}
+                title={simulationRunning ? 'Arrêter la simulation temps réel' : 'Démarrer la simulation temps réel'}
+              >
+                {simulationRunning ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+              </button>
+              <button
+                onClick={resetSimulation}
+                className="p-2 rounded bg-orange-100 text-orange-600 hover:bg-orange-200"
+                title="Réinitialiser la simulation"
+              >
+                <RotateCcw className="h-4 w-4" />
+              </button>
+              <select
+                value={refreshInterval}
+                onChange={(e) => changeInterval(Number(e.target.value))}
+                className="text-sm bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded px-2 py-1 text-gray-900 dark:text-white"
+                title="Intervalle de mise à jour"
+              >
+                {intervalOptions.map(option => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
         </div>
 
