@@ -112,7 +112,7 @@ export const ClerkAuthProvider = ({ children }) => {
     isAgent,
     isSupervisor,
     // Propriétés de compatibilité avec l'ancien AuthContext
-    isAdmin: isAdmin(),
+    isAdminValue: isAdmin(),
     isClient: isClientC() || isClientBusiness(),
   };
 
