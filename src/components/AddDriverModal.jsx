@@ -15,10 +15,10 @@ import {
   MapPin,
   Shield
 } from 'lucide-react';
-import { useAuth } from '../contexts/AuthContext';
+import { useClerkAuth } from '../contexts/ClerkAuthContext';
 
 const AddDriverModal = ({ isOpen, onClose, onSubmit, vehicles = [] }) => {
-  const { user } = useAuth();
+  const { user } = useClerkAuth();
   const [currentStep, setCurrentStep] = useState(1);
   const [formData, setFormData] = useState({
     // Informations personnelles

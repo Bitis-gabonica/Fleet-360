@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
-import { useAuth } from '../contexts/AuthContext';
+import { useClerkAuth } from '../contexts/ClerkAuthContext';
 import { LogOut } from 'lucide-react';
 import ConfirmationModal from '../components/ConfirmationModal';
 
 const Profile = () => {
-  const { user, logout } = useAuth();
+  const { user, logout } = useClerkAuth();
   const [isEditing, setIsEditing] = useState(false);
   const [showLogoutModal, setShowLogoutModal] = useState(false);
   const [formData, setFormData] = useState({

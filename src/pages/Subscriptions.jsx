@@ -23,11 +23,11 @@ import {
   Users,
   Truck
 } from 'lucide-react';
-import { useAuth } from '../contexts/AuthContext';
+import { useClerkAuth } from '../contexts/ClerkAuthContext';
 import { mockVehiclesList } from '../utils/mockData';
 
 const Subscriptions = () => {
-  const { user } = useAuth();
+  const { user } = useClerkAuth();
   const [vehicles, setVehicles] = useState(mockVehiclesList);
   const [selectedVehicle, setSelectedVehicle] = useState(null);
   const [selectedPlan, setSelectedPlan] = useState('mensuel');

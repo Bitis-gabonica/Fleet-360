@@ -34,12 +34,12 @@ import {
   Download,
   Upload
 } from 'lucide-react';
-import { useAuth } from '../contexts/AuthContext';
+import { useClerkAuth } from '../contexts/ClerkAuthContext';
 import { maintenanceStats, maintenanceRecords, techniciens } from '../utils/mockData';
 import AddMaintenanceModal from '../components/AddMaintenanceModal';
 
 const Maintenance = () => {
-  const { user } = useAuth();
+  const { user } = useClerkAuth();
   
   const [activeTab, setActiveTab] = useState('overview');
   const [searchTerm, setSearchTerm] = useState('');

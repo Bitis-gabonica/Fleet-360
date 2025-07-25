@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useAuth } from '../contexts/AuthContext';
+import { useClerkAuth } from '../contexts/ClerkAuthContext';
 import { useTheme } from '../contexts/ThemeContext';
 import { 
   Search, 
@@ -32,7 +32,7 @@ import { realTimeSimulation } from '../utils/realTimeSimulation';
 import MapModal from '../components/MapModal';
 
 const Dashboard = () => {
-  const { user } = useAuth();
+  const { user } = useClerkAuth();
   const { isDarkMode } = useTheme();
   const [mapContainer, setMapContainer] = useState(null);
   const [map, setMap] = useState(null);
