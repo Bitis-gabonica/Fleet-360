@@ -94,6 +94,8 @@ const Vehicles = () => {
   };
 
   const getStatusColor = (status) => {
+    if (!status) return 'bg-gray-100 text-gray-800';
+    
     switch (status.toLowerCase()) {
       case 'actif':
         return 'bg-green-100 text-green-800';
@@ -109,6 +111,8 @@ const Vehicles = () => {
   };
 
   const getStatusIcon = (status) => {
+    if (!status) return <XCircle className="h-4 w-4 text-gray-600" />;
+    
     switch (status.toLowerCase()) {
       case 'actif':
         return <CheckCircle className="h-4 w-4 text-green-600" />;
@@ -169,7 +173,7 @@ const Vehicles = () => {
                          vehicle.proprietaire.toLowerCase().includes(searchTerm.toLowerCase()) ||
                          vehicle.modele.toLowerCase().includes(searchTerm.toLowerCase());
     
-    const matchesStatus = statusFilter === 'tous' || vehicle.statut.toLowerCase() === statusFilter.toLowerCase();
+    const matchesStatus = statusFilter === 'tous' || (vehicle.statut && vehicle.statut.toLowerCase() === statusFilter.toLowerCase());
     
     return matchesSearch && matchesStatus;
   });
