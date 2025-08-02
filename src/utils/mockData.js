@@ -71,6 +71,8 @@ export const statusData = [
 ];
 
 export const getStatusColor = (status) => {
+  if (!status) return 'bg-gray-100 text-gray-800';
+  
   switch (status.toLowerCase()) {
     case 'en ligne':
     case 'en mouvement':

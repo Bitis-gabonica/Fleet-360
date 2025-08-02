@@ -11,11 +11,11 @@ import {
   Check,
   AlertCircle
 } from 'lucide-react';
-import { useAuth } from '../contexts/AuthContext';
+import { useClerkAuth } from '../contexts/ClerkAuthContext';
 import { moduleLabels } from '../utils/mockData';
 
 const AddVehicleModal = ({ isOpen, onClose, onSubmit }) => {
-  const { user } = useAuth();
+  const { user } = useClerkAuth();
   const [formData, setFormData] = useState({
     plaque: '',
     imei: '',
