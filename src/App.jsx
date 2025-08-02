@@ -1,8 +1,10 @@
 import React from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
-import { AuthProvider, useAuth } from './contexts/AuthContext';
-import Login from './pages/Login';
-import ForgotPassword from './pages/ForgotPassword';
+import { ClerkAuthProvider, useClerkAuth } from './contexts/ClerkAuthContext';
+import { ClerkProtectedRoute, OrganizationProtectedRoute } from './components/ClerkProtectedRoute';
+import ClerkLogin from './pages/ClerkLogin';
+import ClerkSignUp, { ClientTypeSelection } from './pages/ClerkSignUp';
+import ClerkCallback from './components/ClerkCallback';
 import Profile from './pages/Profile';
 import Dashboard from './pages/Dashboard';
 import Vehicles from './pages/Vehicles';
@@ -14,26 +16,13 @@ import Tracking from './pages/Tracking';
 import History from './pages/History';
 import Alerts from './pages/Alerts';
 import RemoteControl from './pages/RemoteControl';
+import Services from './pages/Services';
+import LiveTracking from './pages/LiveTracking';
 import Sidebar from './components/Sidebar';
-
-// Composant de route protégée
-function PrivateRoute({ children }) {
-  const { user, loading } = useAuth();
-  
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-indigo-600"></div>
-      </div>
-    );
-  }
-  
-  return user ? children : <Navigate to="/login" />;
-}
 
 // Layout principal avec sidebar
 function MainLayout({ children }) {
-  const { user } = useAuth();
+  const { user } = useClerkAuth();
   
   // Afficher la sidebar seulement si l'utilisateur est connecté
   const showSidebar = !!user;
@@ -53,70 +42,84 @@ function AppContent() {
   return (
     <MainLayout>
       <Routes>
-        <Route path="/login" element={<Login />} />
-        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/login" element={<ClerkLogin />} />
+        <Route path="/sign-up" element={<ClerkSignUp />} />
+        <Route path="/client-type-selection" element={<ClientTypeSelection />} />
+        <Route path="/login/sso-callback" element={<ClerkCallback />} />
+        <Route path="/sign-up/sso-callback" element={<ClerkCallback />} />
+        <Route path="/sso-callback" element={<ClerkCallback />} />
         <Route path="/profile" element={
-          <PrivateRoute>
+          <ClerkProtectedRoute>
             <Profile />
-          </PrivateRoute>
+          </ClerkProtectedRoute>
         } />
         <Route path="/dashboard" element={
-          <PrivateRoute>
+          <ClerkProtectedRoute>
             <Dashboard />
-          </PrivateRoute>
+          </ClerkProtectedRoute>
         } />
         <Route path="/vehicles" element={
-          <PrivateRoute>
+          <ClerkProtectedRoute requiredPermission="view_own_vehicles">
             <Vehicles />
-          </PrivateRoute>
+          </ClerkProtectedRoute>
         } />
         <Route path="/subscriptions" element={
-          <PrivateRoute>
+          <ClerkProtectedRoute requiredPermission="manage_subscriptions">
             <Subscriptions />
-          </PrivateRoute>
+          </ClerkProtectedRoute>
         } />
         <Route path="/drivers" element={
-          <PrivateRoute>
+          <ClerkProtectedRoute requiredPermission="view_own_drivers">
             <Drivers />
-          </PrivateRoute>
+          </ClerkProtectedRoute>
         } />
         <Route path="/maintenance" element={
-          <PrivateRoute>
+          <ClerkProtectedRoute requiredPermission="manage_maintenance">
             <Maintenance />
-          </PrivateRoute>
+          </ClerkProtectedRoute>
         } />
         <Route path="/reports" element={
-          <PrivateRoute>
+          <ClerkProtectedRoute requiredPermission="view_all_reports">
             <Reports />
-          </PrivateRoute>
+          </ClerkProtectedRoute>
         } />
         <Route path="/tracking" element={
-          <PrivateRoute>
+          <ClerkProtectedRoute requiredPermission="view_own_tracking">
             <Tracking />
-          </PrivateRoute>
+          </ClerkProtectedRoute>
         } />
         <Route path="/history" element={
-          <PrivateRoute>
+          <ClerkProtectedRoute requiredPermission="view_own_tracking">
             <History />
-          </PrivateRoute>
+          </ClerkProtectedRoute>
         } />
         <Route path="/alerts" element={
-          <PrivateRoute>
+          <ClerkProtectedRoute requiredPermission="view_all_reports">
             <Alerts />
-          </PrivateRoute>
+          </ClerkProtectedRoute>
         } />
         <Route path="/remote-control" element={
-          <PrivateRoute>
+          <ClerkProtectedRoute requiredPermission="view_own_tracking">
             <RemoteControl />
-          </PrivateRoute>
+          </ClerkProtectedRoute>
+        } />
+        <Route path="/services" element={
+          <ClerkProtectedRoute>
+            <Services />
+          </ClerkProtectedRoute>
+        } />
+        <Route path="/live-tracking" element={
+          <ClerkProtectedRoute requiredPermission="view_own_tracking">
+            <LiveTracking />
+          </ClerkProtectedRoute>
         } />
         <Route path="/settings" element={
-          <PrivateRoute>
+          <ClerkProtectedRoute>
             <div className="p-8">
               <h1 className="text-2xl font-bold mb-4">Paramètres</h1>
               <p>Configuration de l'application.</p>
             </div>
-          </PrivateRoute>
+          </ClerkProtectedRoute>
         } />
         <Route path="/" element={<Navigate to="/dashboard" />} />
       </Routes>
@@ -126,9 +129,9 @@ function AppContent() {
 
 function App() {
   return (
-    <AuthProvider>
+    <ClerkAuthProvider>
       <AppContent />
-    </AuthProvider>
+    </ClerkAuthProvider>
   );
 }
 

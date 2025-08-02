@@ -44,14 +44,14 @@ import {
   Edit3,
   Target
 } from 'lucide-react';
-import { useAuth } from '../contexts/AuthContext';
+import { useClerkAuth } from '../contexts/ClerkAuthContext';
 import AddDriverModal from '../components/AddDriverModal';
 import { mockVehiclesList, drivers, driversStats, courseTypes, coursePriorities, driverStatuses } from '../utils/mockData';
 import CourseModal from '../components/CourseModal';
 import ConfirmationModal from '../components/ConfirmationModal';
 
 const Drivers = () => {
-  const { user } = useAuth();
+  const { user } = useClerkAuth();
   const [driversData, setDriversData] = useState(drivers);
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState('tous');

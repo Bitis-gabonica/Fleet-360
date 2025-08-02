@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { useAuth } from '../contexts/AuthContext';
+import { useClerkAuth } from '../contexts/ClerkAuthContext';
 import { 
   Home, 
   Car, 
@@ -18,15 +18,18 @@ import {
   MapPin,
   History,
   AlertTriangle,
-  Radio
+  Radio,
+  Shield,
+  Activity
 } from 'lucide-react';
 import ConfirmationModal from './ConfirmationModal';
 import ThemeToggle from './ThemeToggle';
+import UserProfileComponent from './UserProfile';
 
 const Sidebar = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [showLogoutModal, setShowLogoutModal] = useState(false);
-  const { user, logout } = useAuth();
+  const { user, logout } = useClerkAuth();
   const location = useLocation();
 
   const navigation = [
@@ -34,9 +37,11 @@ const Sidebar = () => {
     { name: 'Véhicules', href: '/vehicles', icon: Car },
     { name: 'Chauffeurs', href: '/drivers', icon: UserCheck },
     { name: 'Suivi Temps Réel', href: '/tracking', icon: MapPin },
+    { name: 'Monitoring GPS', href: '/live-tracking', icon: Activity },
     { name: 'Historique Trajets', href: '/history', icon: History },
     { name: 'Alertes', href: '/alerts', icon: AlertTriangle },
     { name: 'Commandes à Distance', href: '/remote-control', icon: Radio },
+    { name: 'Assurance & Services', href: '/services', icon: Shield },
     { name: 'Abonnements', href: '/subscriptions', icon: CreditCard },
     { name: 'Maintenance', href: '/maintenance', icon: Wrench },
     { name: 'Rapports', href: '/reports', icon: BarChart3 },
@@ -217,17 +222,7 @@ const Sidebar = () => {
 
                   <div className="hidden lg:block lg:h-6 lg:w-px lg:bg-gray-200 dark:lg:bg-gray-600" aria-hidden="true"></div>
 
-                <div className="relative">
-                  <button type="button" className="relative flex items-center hover:opacity-80 transition-opacity rounded-lg p-1 -m-1 hover:bg-gray-50 dark:hover:bg-gray-700">
-                    <span className="absolute -inset-1.5 dark:bg-transparent"></span>
-                    <span className="sr-only">Menu utilisateur</span>
-                    <div className="size-8 rounded-full bg-indigo-600 dark:bg-indigo-500 flex items-center justify-center shadow-sm">
-                      <span className="text-sm font-medium text-white">
-                        {user?.nom?.charAt(0)?.toUpperCase()}
-                      </span>
-                    </div>
-                  </button>
-                </div>
+                <UserProfileComponent />
               </div>
             </div>
           </div>
