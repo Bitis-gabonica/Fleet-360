@@ -1,18 +1,8 @@
-  ______ _      _      _   _  _____ _____ _   _ 
- |  ____| |    | |    | | | |/ ____|_   _| \ | |
- | |__  | |    | |    | |_| | |  __  | | |  \| |
- |  __| | |    | |    |  _  | | |_ | | | | . ` |
- | |    | |____| |____| | | | |__| |_| |_| |\  |
- |_|    |______|______|_| |_|\_____|_____|_| \_|
-                                                
- Fleet360 Management System
- Version: 1.0.0
- Spring Boot: ${spring-boot.version}
- Java: ${java.version}
- Profile: ${spring.profiles.active:default}
- Port: ${server.port:8080}
- Context: ${server.servlet.context-path:/api}
- Database: ${spring.datasource.url:jdbc:h2:mem:testdb}
- 
- 🚀 Starting Fleet360 API...
- ⏰ Started at: ${AnsiColor.CYAN}${application.startup-date}${AnsiColor.DEFAULT} 
+,--. ,--.      ,--.   ,--.   ,--.        ,--.             ,------.,--.               ,--.  ,----.  ,--.  ,--.   
+|  .'   /,---. |  |-. |  |   `--',--,--, |  |,-.  ,-----. |  .---'|  |,---.  ,---. ,-'  '-.'.-.  |/  .' /    \  
+|  .   '| .-. :| .-. '|  |   ,--.|      \|     /  '-----' |  `--, |  | .-. :| .-. :'-.  .-'  .' <|  .-.|  ()  | 
+|  |\   \   --.| `-' ||  '--.|  ||  ||  ||  \  \          |  |`   |  \   --.\   --.  |  |  /'-'  \   o |\    /  
+`--' '--'`----' `---' `-----'`--'`--''--'`--'`--'         `--'    `--'`----' `----'  `--'  `----' `---'  `--'   
+                                                                                                                
+${application.title} ${application.version}
+Powered by Spring Boot ${spring-boot.version}
