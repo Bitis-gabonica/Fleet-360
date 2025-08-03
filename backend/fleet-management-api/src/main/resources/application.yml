@@ -1,6 +1,9 @@
 spring:
   application:
     name: fleet-management-api
+  banner:
+    charset: UTF-8
+    location: classpath:banner.txt
   
   # Database Configuration
   datasource:
