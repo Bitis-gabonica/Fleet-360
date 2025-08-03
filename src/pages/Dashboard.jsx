@@ -4,6 +4,7 @@ import { useTheme } from '../contexts/ThemeContext';
 import { useFleetConfiguration } from '../hooks/useFleetConfiguration';
 import OnboardingWizard from '../components/OnboardingWizard';
 import EmptyState from '../components/EmptyState';
+import ApiTestPanel from '../components/ApiTestPanel';
 import { 
   Search, 
   Bell, 
@@ -354,6 +355,11 @@ const Dashboard = () => {
                 </select>
               </div>
             </div>
+          </div>
+
+          {/* API Test Panel */}
+          <div className="mb-6 sm:mb-8">
+            <ApiTestPanel />
           </div>
 
           {/* Stats Cards */}

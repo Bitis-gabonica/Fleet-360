@@ -18,6 +18,7 @@ import Alerts from './pages/Alerts';
 import RemoteControl from './pages/RemoteControl';
 import Services from './pages/Services';
 import LiveTracking from './pages/LiveTracking';
+import ApiTest from './pages/ApiTest';
 import Sidebar from './components/Sidebar';
 
 // Layout principal avec sidebar
@@ -111,6 +112,11 @@ function AppContent() {
         <Route path="/live-tracking" element={
           <ClerkProtectedRoute requiredPermission="view_own_tracking">
             <LiveTracking />
+          </ClerkProtectedRoute>
+        } />
+        <Route path="/api-test" element={
+          <ClerkProtectedRoute>
+            <ApiTest />
           </ClerkProtectedRoute>
         } />
         <Route path="/settings" element={
