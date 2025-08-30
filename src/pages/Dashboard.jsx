@@ -1,16 +1,19 @@
 import React, { useState, useEffect } from 'react';
+
 import { useClerkAuth } from '../contexts/ClerkAuthContext';
 import { useTheme } from '../contexts/ThemeContext';
 import { useFleetConfiguration } from '../hooks/useFleetConfiguration';
 import OnboardingWizard from '../components/OnboardingWizard';
 import EmptyState from '../components/EmptyState';
 import ApiTestPanel from '../components/ApiTestPanel';
-import { 
-  Search, 
-  Bell, 
+import { apiService } from '../services/apiService';
+
+import {
+  Search,
+  Bell,
   Printer,
-  Wifi, 
-  WifiOff, 
+  Wifi,
+  WifiOff,
   Car,
   MapPin,
   Activity,
@@ -23,9 +26,9 @@ import {
   RotateCcw
 } from 'lucide-react';
 import mapboxgl from 'mapbox-gl';
-import { 
-  mockStats, 
-  mockVehicles, 
+import {
+  mockStats,
+  mockVehicles,
   getStatusColor,
   getEnergyColor,
   drivers,
@@ -38,10 +41,10 @@ import MapModal from '../components/MapModal';
 const Dashboard = () => {
   const { user } = useClerkAuth();
   const { isDarkMode } = useTheme();
-  
+
   // Configuration de la flotte - DOIT être appelé en premier
   const fleetConfig = useFleetConfiguration();
-  
+
   const [mapContainer, setMapContainer] = useState(null);
   const [map, setMap] = useState(null);
   const [showMapModal, setShowMapModal] = useState(false);
@@ -61,12 +64,12 @@ const Dashboard = () => {
   const createDashboardVehicleMarker = (vehicle) => {
     const el = document.createElement('div');
     el.className = 'vehicle-marker';
-    
+
     const statusBg = vehicle.statut === 'En ligne' ? 'bg-green-500' :
                      vehicle.statut === 'En mouvement' ? 'bg-blue-500' :
                      vehicle.statut === 'Déconnecté' ? 'bg-red-500' :
                      'bg-yellow-500';
-    
+
     el.innerHTML = `
       <div class="relative transform -translate-x-1/2 -translate-y-1/2">
         <div class="flex flex-col items-center">
@@ -80,9 +83,9 @@ const Dashboard = () => {
         </div>
       </div>
     `;
-    
+
     el.style.cursor = 'pointer';
-    
+
     return el;
   };
 
@@ -98,16 +101,16 @@ const Dashboard = () => {
         fuel: Math.floor(Math.random() * 100),
         pressure: Math.floor(Math.random() * 3) + 1.8
       }));
-      
+
       realTimeSimulation.initializeVehicles(configuredVehicles);
       setVehicles(realTimeSimulation.getVehicles());
-      
+
       const handleVehicleUpdate = (updatedVehicles) => {
         setVehicles(updatedVehicles);
       };
-      
+
       realTimeSimulation.addListener(handleVehicleUpdate);
-      
+
       // Auto-start simulation for Dashboard
       if (!realTimeSimulation.isRunning) {
         realTimeSimulation.start(refreshInterval);
@@ -115,7 +118,7 @@ const Dashboard = () => {
       } else {
         setSimulationRunning(true);
       }
-      
+
       return () => {
         realTimeSimulation.removeListener(handleVehicleUpdate);
       };
@@ -126,9 +129,9 @@ const Dashboard = () => {
   useEffect(() => {
     if (mapContainer && !map) {
       mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_ACCESS_TOKEN || 'pk.eyJ1IjoibWFwYm94IiwiYSI6ImNpejY4M29iazA2Z2gycXA4N2pmbDZka3EifQ.rJcFIG214AriISLbB6B5aw';
-      
+
       const mapStyle = isDarkMode ? 'mapbox://styles/mapbox/dark-v11' : 'mapbox://styles/mapbox/light-v11';
-      
+
       const mapInstance = new mapboxgl.Map({
         container: mapContainer,
         style: mapStyle,
@@ -183,7 +186,7 @@ const Dashboard = () => {
       vehicles.forEach(vehicle => {
         try {
           const markerElement = createDashboardVehicleMarker(vehicle);
-          
+
           const marker = new mapboxgl.Marker(markerElement)
             .setLngLat([vehicle.lng, vehicle.lat])
             .setPopup(new mapboxgl.Popup({
@@ -203,7 +206,7 @@ const Dashboard = () => {
               </div>
             `))
             .addTo(map);
-          
+
           newMarkers.push(marker);
         } catch (error) {
           console.warn('Error creating marker for vehicle:', vehicle.name, error);
@@ -215,10 +218,15 @@ const Dashboard = () => {
   }, [map, vehicles, markers]);
 
   // Gestion de l'onboarding
-  const handleOnboardingComplete = (onboardingData) => {
-    fleetConfig.updateConfiguration(onboardingData);
-    setShowOnboarding(false);
-  };
+    const handleOnboardingComplete = async (onboardingData) => {
+        try {
+            await apiService.postOnboarding(onboardingData);
+            fleetConfig.updateConfiguration(onboardingData);
+            setShowOnboarding(false);
+        } catch (error) {
+            alert("Erreur lors de la sauvegarde de la configuration");
+        }
+    };
 
   // Rendu conditionnel basé sur l'état de configuration
   const renderContent = () => {
@@ -295,7 +303,7 @@ const Dashboard = () => {
               <h1 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">Tableau de Bord de Suivi</h1>
               <p className="text-gray-600 dark:text-gray-400 mt-1 text-sm sm:text-base">Gestion de Flotte</p>
             </div>
-            
+
             {/* Controls */}
             <div className="flex items-center space-x-2">
               {/* Demo State Controls */}
@@ -364,24 +372,24 @@ const Dashboard = () => {
 
           {/* Stats Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-6 sm:mb-8">
-            <StatCard 
-              title="Véhicules en Ligne" 
-              value={vehicles.filter(v => v.statut === 'En ligne').length} 
-              icon={Car} 
+            <StatCard
+              title="Véhicules en Ligne"
+              value={vehicles.filter(v => v.statut === 'En ligne').length}
+              icon={Car}
               bgColor="bg-green-100"
               textColor="text-green-600"
             />
-            <StatCard 
-              title="Véhicules en Mouvement" 
-              value={vehicles.filter(v => v.statut === 'En mouvement').length} 
-              icon={Activity} 
+            <StatCard
+              title="Véhicules en Mouvement"
+              value={vehicles.filter(v => v.statut === 'En mouvement').length}
+              icon={Activity}
               bgColor="bg-blue-100"
               textColor="text-blue-600"
             />
-            <StatCard 
-              title="Véhicules Déconnectés" 
-              value={vehicles.filter(v => v.statut === 'Déconnecté').length} 
-              icon={WifiOff} 
+            <StatCard
+              title="Véhicules Déconnectés"
+              value={vehicles.filter(v => v.statut === 'Déconnecté').length}
+              icon={WifiOff}
               bgColor="bg-red-100"
               textColor="text-red-600"
             />
@@ -403,7 +411,7 @@ const Dashboard = () => {
                     </button>
                   </div>
                 </div>
-                <div 
+                <div
                   ref={setMapContainer}
                   className="w-full h-64 sm:h-80 lg:h-96"
                 />
@@ -461,7 +469,7 @@ const Dashboard = () => {
                 </div>
               </div>
             </div>
-            
+
             <div className="overflow-x-auto">
               <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
                 <thead className="bg-gray-50 dark:bg-gray-700">
@@ -561,8 +569,8 @@ const Dashboard = () => {
                       </td>
                       <td className="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap">
                         <div className="flex items-center">
-                          <div className="flex-shrink-0 w-2 h-2 rounded-full mr-2" 
-                               style={{ backgroundColor: getEnergyColor(vehicle.energie) === 'text-green-600' ? '#22C55E' : 
+                          <div className="flex-shrink-0 w-2 h-2 rounded-full mr-2"
+                               style={{ backgroundColor: getEnergyColor(vehicle.energie) === 'text-green-600' ? '#22C55E' :
                                                         getEnergyColor(vehicle.energie) === 'text-yellow-600' ? '#EAB308' : '#EF4444' }}>
                           </div>
                           <span className="text-xs sm:text-sm font-medium">{vehicle.energie}</span>
@@ -595,4 +603,4 @@ const Dashboard = () => {
   return renderContent();
 };
 
-export default Dashboard; 
+export default Dashboard;

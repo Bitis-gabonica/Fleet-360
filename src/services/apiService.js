@@ -11,7 +11,7 @@ class ApiService {
   // Méthode générique pour faire des requêtes HTTP
   async request(endpoint, options = {}) {
     const url = buildApiUrl(endpoint);
-    
+
     const config = {
       method: 'GET',
       headers: {
@@ -24,18 +24,18 @@ class ApiService {
 
     try {
       console.log(`🌐 API Request: ${config.method} ${url}`);
-      
+
       const response = await fetch(url, config);
-      
+
       console.log(`📡 API Response: ${response.status} ${response.statusText}`);
-      
+
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
-      
+
       const data = await response.json();
       console.log(`✅ API Success:`, data);
-      
+
       return data;
     } catch (error) {
       console.error(`❌ API Error:`, error);
@@ -121,6 +121,16 @@ class ApiService {
     return this.request(url);
   }
 
+
+    async postOnboarding(onboardingData) {
+        return this.request(API_ENDPOINTS.ONBOARDING, {
+            method: 'POST',
+            body: JSON.stringify(onboardingData),
+        });
+    }
+
+
+
   // Méthodes de test
   async testHealth() {
     return this.request(API_ENDPOINTS.TEST.HEALTH);
@@ -139,4 +149,4 @@ class ApiService {
 export const apiService = new ApiService();
 
 // Export par défaut
-export default apiService; 
+export default apiService;

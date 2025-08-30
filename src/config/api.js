@@ -21,8 +21,11 @@ export const API_ENDPOINTS = {
     VERIFY: '/auth/verify',
     UPDATE_USER: '/auth/user',
   },
-  
-  // Véhicules
+
+    ONBOARDING: '/onboarding',
+
+
+    // Véhicules
   VEHICLES: {
     LIST: '/vehicles',
     CREATE: '/vehicles',

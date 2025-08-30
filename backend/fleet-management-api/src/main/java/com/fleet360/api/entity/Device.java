@@ -14,15 +14,12 @@ public class Device {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    
-    @NotBlank
-    @Column(name = "imei", unique = true, nullable = false)
+
+    @Column(name = "imei", unique = true)
     private String imei;
     
-    @NotBlank
-    @Column(name = "name", nullable = false)
-    private String name;
-    
+
+
     @Enumerated(EnumType.STRING)
     @Column(name = "type", nullable = false)
     private DeviceType type;
@@ -67,7 +64,6 @@ public class Device {
     
     public Device(String imei, String name, DeviceType type) {
         this.imei = imei;
-        this.name = name;
         this.type = type;
     }
     
@@ -88,13 +84,7 @@ public class Device {
         this.imei = imei;
     }
     
-    public String getName() {
-        return name;
-    }
-    
-    public void setName(String name) {
-        this.name = name;
-    }
+
     
     public DeviceType getType() {
         return type;
@@ -186,10 +176,10 @@ public class Device {
     
     // Enums
     public enum DeviceType {
-        GPS_TRACKER,
-        TPMS_SENSOR,
-        FUEL_SENSOR,
-        TEMPERATURE_SENSOR,
+        GPS,
+        TPMS,
+        FUEL,
+        TEMPERATURE,
         DASHCAM
     }
     

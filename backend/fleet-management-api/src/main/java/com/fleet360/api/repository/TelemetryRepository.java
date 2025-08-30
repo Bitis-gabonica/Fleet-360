@@ -66,4 +66,8 @@ public interface TelemetryRepository extends JpaRepository<Telemetry, Long> {
                                                       @Param("fuelThreshold") Double fuelThreshold,
                                                       @Param("tempThreshold") Double tempThreshold,
                                                       @Param("speedThreshold") Double speedThreshold);
+
+    List<Telemetry> findByVehicleIdAndTimestampBetweenOrderByTimestamp(
+            Long vehicleId, LocalDateTime start, LocalDateTime end);
+
 } 
